@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import developerPhoto from "@/assets/developer-photo.jpg";
+import developerPhotos from "@/assets/developer-photos.jpg";
 
 const AboutSection = () => {
   const ref = useRef(null);
@@ -38,7 +38,7 @@ const AboutSection = () => {
           >
             <div className="rounded-2xl overflow-hidden border-2 border-primary/20 shadow-[0_0_40px_-10px_hsl(var(--primary)/0.3)]">
               <img
-                src="src/assets/developer-photos.jpg"
+                src={developerPhotos}
                 alt="Développeur web"
                 className="w-full aspect-[3/4] object-cover"
               />
