@@ -45,11 +45,11 @@ const ContactSection = () => {
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-muted-foreground">
                 <Mail size={18} className="text-primary" />
-                <span className="font-body text-sm">contact@monportfolio.com</span>
+                <span className="font-body text-sm">randriantsimbazafymiaritsoa@gmail.com</span>
               </div>
               <div className="flex items-center gap-3 text-muted-foreground">
                 <MapPin size={18} className="text-primary" />
-                <span className="font-body text-sm">Paris, France</span>
+                <span className="font-body text-sm">Antananarivo, Madagascar</span>
               </div>
             </div>
           </motion.div>

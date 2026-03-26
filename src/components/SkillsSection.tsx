@@ -3,11 +3,11 @@ import { useRef } from "react";
 import { Code2, Palette, Server, Smartphone, Database, Globe } from "lucide-react";
 
 const skills = [
-  { icon: Code2, title: "Frontend", items: ["React", "TypeScript", "Next.js", "Tailwind CSS"] },
-  { icon: Server, title: "Backend", items: ["Node.js", "Python", "GraphQL", "REST APIs"] },
-  { icon: Database, title: "Base de données", items: ["PostgreSQL", "MongoDB", "Redis", "Firebase"] },
+  { icon: Code2, title: "Frontend", items: ["React", "TypeScript", "Tailwind CSS", "Bootstrap CSS", "Angular", "HTML5"] },
+  { icon: Server, title: "Backend", items: [ "Python", "PHP (SYMFONY, LARAVEL)", "JavaScript","JAVA(SPRING BOOT, SPRING AI, SPRING CLOUD)"] },
+  { icon: Database, title: "Base de données", items: ["PostgreSQL", "MongoDB", "Firebase", "MySQL", "SQLite"] },
   { icon: Palette, title: "Design", items: ["Figma", "UI/UX", "Design System", "Prototypage"] },
-  { icon: Smartphone, title: "Mobile", items: ["React Native", "PWA", "Responsive", "iOS/Android"] },
+  // { icon: Smartphone, title: "Mobile", items: ["React Native", "PWA", "Responsive", "iOS/Android"] },
   { icon: Globe, title: "DevOps", items: ["Docker", "AWS", "CI/CD", "Git"] },
 ];
 

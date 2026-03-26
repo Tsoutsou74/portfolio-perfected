@@ -38,7 +38,7 @@ const AboutSection = () => {
           >
             <div className="rounded-2xl overflow-hidden border-2 border-primary/20 shadow-[0_0_40px_-10px_hsl(var(--primary)/0.3)]">
               <img
-                src={developerPhoto}
+                src="src/assets/developer-photos.jpg"
                 alt="Développeur web"
                 className="w-full aspect-[3/4] object-cover"
               />
@@ -53,7 +53,7 @@ const AboutSection = () => {
               transition={{ delay: 0.25, duration: 0.6 }}
             >
               <p className="text-muted-foreground font-body leading-relaxed mb-6">
-                Avec plus de 5 ans d'expérience dans le développement web, je crée des interfaces utilisateur qui allient esthétique et performance. Mon approche se concentre sur l'expérience utilisateur et l'attention aux détails.
+              J'ai crée des interfaces utilisateur qui allient esthétique et performance. Mon approche se concentre sur l'expérience utilisateur et l'attention aux détails.
               </p>
               <p className="text-muted-foreground font-body leading-relaxed">
                 Je travaille avec les technologies les plus modernes pour livrer des projets qui dépassent les attentes, du concept à la mise en production.
@@ -67,9 +67,9 @@ const AboutSection = () => {
               className="grid grid-cols-2 gap-4"
             >
               {[
-                { number: "50+", label: "Projets réalisés" },
-                { number: "5+", label: "Années d'expérience" },
-                { number: "30+", label: "Clients satisfaits" },
+                { number: "5", label: "Projets réalisés" },
+                // { number: "1", label: "Années d'expérience" },
+                // { number: "30+", label: "Clients satisfaits" },
                 { number: "100%", label: "Engagement" },
               ].map((stat) => (
                 <div key={stat.label} className="border border-border rounded-lg p-5 bg-card">

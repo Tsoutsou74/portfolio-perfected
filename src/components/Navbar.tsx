@@ -22,7 +22,7 @@ const Navbar = () => {
     >
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <a href="#hero" className="font-display text-xl font-bold text-primary">
-          Portfolio
+          Miaritsoa RANDRIANTSIMBAZAFY
         </a>
 
         {/* Desktop */}

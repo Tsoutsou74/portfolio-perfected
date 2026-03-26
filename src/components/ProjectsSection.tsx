@@ -16,7 +16,7 @@ const projects = [
   {
     title: "Portfolio Créatif",
     description: "Site portfolio minimaliste avec animations fluides et design éditorial.",
-    tags: ["Next.js", "Framer Motion", "Tailwind"],
+    tags: ["TypeScripte", "Framer Motion", "Tailwind"],
     image: project2,
   },
   {
