@@ -11,7 +11,7 @@ const Footer = () => {
           {[Github, Linkedin, Twitter].map((Icon, i) => (
             <a
               key={i}
-              href="#"
+              href="https://github.com/Tsoutsou74/"
               className="text-muted-foreground hover:text-primary transition-colors duration-300"
             >
               <Icon size={18} />
