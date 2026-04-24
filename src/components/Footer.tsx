@@ -8,7 +8,7 @@ const Footer = () => {
           © 2026 Portfolio. Tous droits réservés.
         </p>
         <div className="flex items-center gap-4">
-          {[Github, Linkedin, Twitter].map((Icon, i) => (
+          {[Github, Linkedin, Instagram].map((Icon, i) => (
             <a
               key={i}
               href="https://github.com/Tsoutsou74/"
