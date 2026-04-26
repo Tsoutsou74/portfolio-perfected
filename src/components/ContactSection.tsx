@@ -30,7 +30,7 @@ const ContactSection = () => {
     
     await emailjs.send(
       "service_awob907",
-      "template_x90kbnc",
+      "template_72ko3x4",
       {
         from_name: formData.name,
         from_email: formData.email,
