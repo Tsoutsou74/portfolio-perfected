@@ -2,17 +2,52 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Mail, MapPin, Send, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import emailjs from "@emailjs/browser";
+import { toast } from "sonner";
 
 const ContactSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Placeholder
-    console.log("Form submitted:", formData);
-  };
+  // const handleSubmit = (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   // Placeholder
+  //   console.log("Form submitted:", formData);
+  // };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  
+  if (!formData.name || !formData.email || !formData.message) {
+    toast.error("Veuillez remplir tous les champs.");
+    return;
+  }
+
+  const loadingToast = toast.loading("Envoi en cours...");
+
+  try {
+    
+    await emailjs.send(
+      "service_awob907",
+      "template_x90kbnc",
+      {
+        from_name: formData.name,
+        from_email: formData.email,
+        message: formData.message,
+      },
+      "PbHOlogDgtDyve5H_"
+    );
+    
+    toast.dismiss(loadingToast);
+    toast.success("Message envoyé avec succès !");
+    setFormData({ name: "", email: "", message: "" });
+  } catch (error) {
+    toast.dismiss(loadingToast);
+    toast.error("Erreur lors de l'envoi.");
+    console.error("EmailJS Error:", error);
+  }
+};
 
   return (
     <section id="contact" className="py-32 px-6">
