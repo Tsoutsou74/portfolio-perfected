@@ -52,7 +52,7 @@ const ContactSection = () => {
                 <span className="font-body text-sm">Antananarivo, Madagascar</span>
               </div>
               <div className="flex items-center gap-3 text-muted-foreground">
-                <Phon size={18} className="text-primary" />
+                <Phone size={18} className="text-primary" />
                 <span className="font-body text-sm">034 10 432 34</span>
               </div>
             </div>
