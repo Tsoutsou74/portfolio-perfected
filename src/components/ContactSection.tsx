@@ -32,8 +32,8 @@ const ContactSection = () => {
       "service_awob907",
       "template_72ko3x4",
       {
-        from_name: formData.name,
-        from_email: formData.email,
+        name: formData.name,
+        email: formData.email,
         message: formData.message,
       },
       "PbHOlogDgtDyve5H_"
