@@ -1,37 +1,24 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { ExternalLink, Github } from "lucide-react";
-import project1 from "@/assets/project-1.jpg";
-import project2 from "@/assets/project-2.jpg";
-import project3 from "@/assets/project-3.jpg";
-import project4 from "@/assets/project-4.jpg";
+import { Github, Star } from "lucide-react";
+import githubProjects from "@/data/github-projects.json";
 
-const projects = [
-  {
-    title: "E-Commerce Platform",
-    description: "Plateforme e-commerce complète avec panier, paiement Stripe et tableau de bord admin.",
-    tags: ["React", "Node.js", "Stripe", "PostgreSQL"],
-    image: project1,
-  },
-  {
-    title: "Portfolio Créatif",
-    description: "Site portfolio minimaliste avec animations fluides et design éditorial.",
-    tags: ["TypeScripte", "Framer Motion", "Tailwind"],
-    image: project2,
-  },
-  {
-    title: "Fitness Tracker",
-    description: "Application mobile de suivi fitness avec visualisations de données en temps réel.",
-    tags: ["React Native", "Firebase", "D3.js"],
-    image: project3,
-  },
-  {
-    title: "SaaS Analytics",
-    description: "Dashboard analytique SaaS avec métriques en temps réel et rapports personnalisés.",
-    tags: ["TypeScript", "GraphQL", "AWS"],
-    image: project4,
-  },
-];
+type GithubProject = {
+  name: string;
+  description: string;
+  language: string;
+  stars: number;
+  url: string;
+};
+
+const projects = (githubProjects as GithubProject[]).map((repo) => ({
+  title: repo.name,
+  description: repo.description || "Projet disponible sur GitHub.",
+  tags: repo.language ? [repo.language] : [],
+  stars: repo.stars,
+  url: repo.url,
+  image: `https://opengraph.githubassets.com/1/${repo.url.replace("https://github.com/", "")}`,
+}));
 
 const ProjectsSection = () => {
   const ref = useRef(null);
@@ -58,30 +45,34 @@ const ProjectsSection = () => {
 
         <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, i) => (
-            <motion.div
+            <motion.a
               key={project.title}
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.15 * i, duration: 0.6 }}
-              className="group border border-border rounded-xl overflow-hidden bg-card hover:border-primary/30 transition-colors duration-500"
+              className="group block border border-border rounded-xl overflow-hidden bg-card hover:border-primary/30 transition-colors duration-500"
             >
               <div className="overflow-hidden">
                 <img
                   src={project.image}
                   alt={project.title}
+                  loading="lazy"
                   className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
               <div className="p-6">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="font-display text-xl font-semibold">{project.title}</h3>
-                  <div className="flex gap-2">
-                    <button className="text-muted-foreground hover:text-primary transition-colors">
-                      <Github size={18} />
-                    </button>
-                    <button className="text-muted-foreground hover:text-primary transition-colors">
-                      <ExternalLink size={18} />
-                    </button>
+                  <div className="flex items-center gap-3 text-muted-foreground">
+                    {project.stars > 0 && (
+                      <span className="flex items-center gap-1 text-sm">
+                        <Star size={16} /> {project.stars}
+                      </span>
+                    )}
+                    <Github size={18} className="group-hover:text-primary transition-colors" />
                   </div>
                 </div>
                 <p className="text-muted-foreground font-body text-sm mb-4">{project.description}</p>
@@ -96,7 +87,7 @@ const ProjectsSection = () => {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
       </div>
